@@ -69,7 +69,7 @@ class Anime:
             self.time_until = self.air_date - datetime.datetime.now(local_time)
             self.hours_until = ((self.time_until.days * 24) + (self.time_until.seconds//3600))
 
-    def __str__(self):
+    def __str__(self): # Returns formatted string with all the information on the anime
         output = ""
         favourite_star = ""
         if self.local_data["favourite"]:
@@ -85,7 +85,7 @@ class Anime:
         output += f"All Titles: {list(self.titles.values())}"
         return output
     
-    def __call__(self):
+    def __call__(self): # Returns Priority of Ranking
         days = (self.time_until.days * 24)
         hours = (self.time_until.seconds//3600)
 
@@ -109,6 +109,4 @@ animes_sorted = sorted(animes, key=lambda p: p())
 with open("Animes.md", "w", encoding="utf-8") as file:
   file.write("Last Updated: "+datetime.datetime.now(local_time).strftime("%d/%m/%Y, %H:%M:%S")+"\n")
   for anime in animes_sorted:
-      #file.write("================================\n")
       file.write(str(anime)+"\n")
-      #file.write("================================\n")
